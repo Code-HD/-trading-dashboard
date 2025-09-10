@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>9월 대회 우승 로드맵 (v4-라이트)</title>
+<style>
+  :root {
+    /* B. 라이트 테마 */
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --accent: #6366f1;
+    --ok: #10b981;
+    --bad: #ef4444;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ring: #e2e8f0;
+    --chart-green: #10b981;
+    --chart-blue: #3b82f6;
+    --chart-purple: #8b5cf6;
+    --chart-orange: #f59e0b;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+  }
+  
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  
+  .pill {
+    padding: 4px 10px;
+    border: 1px solid var(--ring);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+  }
+  
+  .card {
+    background: var(--card);
+    border: 1px solid var(--ring);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  
+  .title {
+    font-weight: 700;
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  
+  .sub {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  
+  .kpi {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  
+  @media (max-width: 768px) {
+    .kpi {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  .kpi .box {
+    background: var(--bg);
+    border: 1px solid var(--ring);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  
+  .kpi .lab {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  
+  .kpi .val {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  
+  .bar {
+    height: 10px;
+    background: var(--ring);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  
+  .bar > i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--chart-blue), var(--chart-green));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: all 0.2s;
+  }
+  
+  .btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  
+  .ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  
+  .ghost:hover {
+    background: var(--accent);
+    color: white;
+  }
+  
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  
+  .badge.ok {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--ok);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  
+  .badge.bad {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--bad);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+  
+  input[type="number"],
+  input[type="text"],
+  input[type="date"] {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--ring);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  
+  .grid {
+    display: grid;
+    gap: 10px;
+  }
+  
+  .g3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  @media (max-width: 900px) {
+    .g3 {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .list {
+    display: grid;
+    gap: 6px;
+    max-height: 300px;
+    overflow: auto;
+    margin-top: 12px;
+  }
+  
+  .item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--ring);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  
+  .twoCols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  
+  @media (max-width: 900px) {
+    .twoCols {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .stack {
+    display: grid;
+    gap: 16px;
+  }
+  
+  .compact {
+    padding: 12px;
+  }
+  
+  .compact .title {
+    font-size: 14px;
+  }
+  
+  .compact input {
+    padding: 7px 9px;
+  }
+  
+  small {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  
+  .ok {
+    color: var(--ok);
+  }
+  
+  .bad {
+    color: var(--bad);
+  }
+  
+  /* 차트 섹션 */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  
+  @media (max-width: 900px) {
+    .chart-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .chart-container {
+    background: var(--bg);
+    border: 1px solid var(--ring);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  
+  .chart-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  
+  canvas {
+    max-width: 100%;
+    height: auto;
+    background: var(--card);
+    border-radius: 6px;
+  }
+  
+  .chart-legend {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  
+  /* 실시간 진행 상황 강조 */
+  #tracker .kpi .val {
+    color: var(--accent);
+  }
+  
+  #tracker .kpi .box {
+    background: linear-gradient(135deg, var(--bg) 0%, rgba(99, 102, 241, 0.03) 100%);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🏆 9월 대회 우승 로드맵</h1>
+  
+  <div class="row">
+    <span class="pill" id="today">—</span>
+    <span class="pill">Asia/Seoul</span>
+    <span class="pill" id="period">2025-09-01 ~ 2025-10-01</span>
+  </div>
+
+  <!-- ① 실시간 진행 상황 -->
+  <div class="card" id="tracker">
+    <div class="title">① 실시간 진행 상황</div>
+    <div class="kpi">
+      <div class="box">
+        <div class="lab">목표달성률</div>
+        <div class="val" id="achv">0.0%</div>
+        <div class="bar"><i id="achvBar"></i></div>
+      </div>
+      <div class="box">
+        <div class="lab">현재 잔고 <span class="badge" id="realtimeBadge" style="display:none">실시간</span></div>
+        <div class="val" id="curBal">$—</div>
+        <small>대회 시작 잔고: <b id="startBal">$—</b></small>
+      </div>
+      <div class="box">
+        <div class="lab">총 수익률</div>
+        <div class="val" id="totalRet">0.0%</div>
+        <small>
+          <span id="paceLine">목표 페이스: —%</span>
+          <span class="badge" id="paceBadge" style="display:none"></span>
+        </small>
+      </div>
+      <div class="box">
+        <div class="lab">오늘 일일 필요 수익률</div>
+        <div class="val" id="needDaily">—</div>
+      </div>
+      <div class="box">
+        <div class="lab">남은거래일</div>
+        <div class="val" id="remainDays">0일 / 22일</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📊 실시간 차트 분석 -->
+  <div class="card">
+    <div class="title">📊 실시간 차트 분석</div>
+    <div class="chart-grid">
+      <div class="chart-container">
+        <div class="chart-title">누적 잔고 추이</div>
+        <canvas id="chartBalance" width="600" height="300"></canvas>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-green)"></div>
+            <span>실제 잔고</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-orange)"></div>
+            <span>목표 금액</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-title">일별 수익률</div>
+        <canvas id="chartDailyReturns" width="600" height="300"></canvas>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-blue)"></div>
+            <span>일 수익률</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-purple)"></div>
+            <span>평균선</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-title">시나리오 예측</div>
+        <canvas id="chartScenario" width="600" height="300"></canvas>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-green)"></div>
+            <span>보수적 5%/일</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-blue)"></div>
+            <span>공격적 15%/일</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-purple)"></div>
+            <span>현실적 (평균)</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-title">목표 달성 진행률</div>
+        <canvas id="chartProgress" width="600" height="300"></canvas>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-blue)"></div>
+            <span>실제 진행률</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: var(--chart-orange)"></div>
+            <span>목표 페이스</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="twoCols">
+    <div class="stack">
+      <!-- ② 일일 성과 카드 -->
+      <div class="card">
+        <div class="title">② 일일 성과 카드</div>
+        <div class="grid g3">
+          <div>
+            <div class="sub">날짜</div>
+            <input type="date" id="dayDate">
+          </div>
+          <div>
+            <div class="sub">시작 잔고 ($)</div>
+            <input type="number" step="0.01" id="dayStart" placeholder="예: 2592.84">
+          </div>
+          <div>
+            <div class="sub">종료 잔고 ($)</div>
+            <input type="number" step="0.01" id="dayEnd" placeholder="예: 2750.00">
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button class="btn" id="addDay">기록 추가</button>
+          <button class="btn ghost" id="resetAll">전체 초기화</button>
+        </div>
+        <div class="list" id="dayList">
+          <small>아직 기록이 없습니다.</small>
+        </div>
+      </div>
+
+      <!-- ③ 대회 기록(랭킹) -->
+      <div class="card compact">
+        <div class="title">③ 대회 기록</div>
+        <div class="grid" style="gap: 8px;">
+          <div>
+            <div class="sub">기록 날짜</div>
+            <input type="date" id="rankDate">
+          </div>
+          <div>
+            <div class="sub">현재 수익률(%)</div>
+            <input type="number" step="0.01" id="myRoi" placeholder="예: 174.26">
+          </div>
+          <div>
+            <div class="sub">현재 수익금($)</div>
+            <input type="number" step="0.01" id="myPnl" placeholder="예: 5200">
+          </div>
+          <div>
+            <div class="sub">수익률 순위</div>
+            <input type="number" step="1" id="rankRoi" placeholder="예: 6">
+          </div>
+          <div>
+            <div class="sub">수익금 순위</div>
+            <input type="number" step="1" id="rankPnl" placeholder="예: 9">
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button class="btn" id="saveRanks">랭킹 저장</button>
+        </div>
+        <div class="list" id="rankList">
+          <small>랭킹 기록이 없습니다.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- 실시간 잔고 업데이트 -->
+      <div class="card">
+        <div class="title">실시간 잔고 업데이트</div>
+        <div class="sub">현재 잔고</div>
+        <input type="number" step="0.01" id="liveBalInput" placeholder="예: 12000.00">
+        <div style="margin-top: 12px;">
+          <button class="btn" id="applyLive">실시간 잔고 적용</button>
+        </div>
+      </div>
+
+      <!-- ④ 예측 & 시뮬레이션 -->
+      <div class="card">
+        <div class="title">④ 예측 & 시뮬레이션</div>
+        <div class="kpi" style="grid-template-columns: 1fr 1fr;">
+          <div class="box">
+            <div class="lab">현재 페이스 유지 시</div>
+            <div class="val" id="paceFinal">$—</div>
+            <small id="paceRet">—</small>
+          </div>
+          <div class="box">
+            <div class="lab">목표 달성 필요 조건</div>
+            <div class="val" id="needDaily2">—</div>
+            <small>매 거래일 평균 필요</small>
+          </div>
+        </div>
+        <div class="sub" style="margin-top: 12px;">시나리오 (남은 거래일 기준 복리)</div>
+        <div class="list" id="scenarios"></div>
+        <div style="margin-top: 12px;">
+          <button class="btn" id="exportScenarioCsvBtn">시나리오 CSV 내보내기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 상수 & 상태 ===== */
+const ZONE = "Asia/Seoul";
+const START = new Date("2025-09-01T00:00:00+09:00");
+const END = new Date("2025-10-01T00:00:00+09:00");
+const START_BALANCE = 2592.84;
+
+const state = {
+  startBalance: START_BALANCE,
+  targetBalance: 31114.08,
+  totalTradingDays: 22,
+  days: [],
+  ranks: [],
+  liveBalance: null
+};
+
+function save() {
+  localStorage.setItem("septContest", JSON.stringify(state));
+}
+
+function load() {
+  const s = localStorage.getItem("septContest");
+  if (s) {
+    try {
+      Object.assign(state, JSON.parse(s));
+    } catch (e) {}
+  }
+  state.startBalance = START_BALANCE;
+  save();
+}
+
+/* ===== 유틸 ===== */
+function krNow() {
+  const now = new Date();
+  return new Date(now.toLocaleString("en-US", { timeZone: ZONE }));
+}
+
+function ymd(d) {
+  const t = new Date(d);
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+}
+
+function isWeekend(d) {
+  const k = new Date(d).getDay();
+  return k === 0 || k === 6;
+}
+
+function tradingDaysBetween(a, b) {
+  let c = 0, cur = new Date(a);
+  while (cur <= b) {
+    if (!isWeekend(cur)) c++;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return c;
+}
+
+function remainingDays(fromDate) {
+  return Math.max(0, tradingDaysBetween(fromDate, END));
+}
+
+function getCurrentBalance() {
+  if (typeof state.liveBalance === 'number' && !Number.isNaN(state.liveBalance)) {
+    return state.liveBalance;
+  }
+  const last = state.days.slice().sort((a, b) => a.date.localeCompare(b.date)).pop();
+  return last ? last.end : state.startBalance;
+}
+
+function updateRealtimeUI() {
+  const on = typeof state.liveBalance === 'number' && !Number.isNaN(state.liveBalance);
+  document.getElementById('realtimeBadge').style.display = on ? 'inline-block' : 'none';
+  const i = document.getElementById('liveBalInput');
+  if (i && on) i.value = state.liveBalance.toFixed(2);
+}
+
+/* ===== 차트 그리기 ===== */
+function drawLineChart(canvas, series, opts = {}) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  
+  const padL = 60, padR = 20, padT = 20, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  
+  const allX = series.flatMap(s => s.data.map(d => d.x));
+  const allY = series.flatMap(s => s.data.map(d => d.y));
+  const xmin = Math.min(...allX), xmax = Math.max(...allX);
+  const ymin = Math.min(...allY), ymax = Math.max(...allY);
+  
+  const xscale = v => padL + ((v - xmin) / (xmax - xmin || 1)) * plotW;
+  const yscale = v => padT + plotH - ((v - ymin) / (ymax - ymin || 1)) * plotH;
+  
+  // Grid
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  ctx.fillStyle = '#64748b';
+  ctx.font = '11px system-ui';
+  
+  for (let i = 0; i <= 5; i++) {
+    const v = ymin + (i * (ymax - ymin) / 5);
+    const y = yscale(v);
+    
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + plotW, y);
+    ctx.stroke();
+    
+    const label = opts.yfmt === 'money' ? `$${v.toFixed(0)}` :
+                  opts.yfmt === 'percent' ? `${v.toFixed(1)}%` : v.toFixed(1);
+    ctx.fillText(label, 5, y + 4);
+  }
+  
+  // X labels
+  const xLabels = Math.min(6, allX.length);
+  for (let i = 0; i < xLabels; i++) {
+    const idx = Math.floor(i * (allX.length - 1) / (xLabels - 1));
+    const v = allX[idx];
+    const x = xscale(v);
+    const label = opts.xfmt ? opts.xfmt(v) : String(v);
+    ctx.fillText(label, x - 15, padT + plotH + 20);
+  }
+  
+  // Lines
+  const colors = ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b', '#ef4444'];
+  series.forEach((s, idx) => {
+    const color = s.color || colors[idx % colors.length];
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    
+    s.data.forEach((p, j) => {
+      const x = xscale(p.x), y = yscale(p.y);
+      if (j === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    
+    if (opts.showPoints) {
+      ctx.fillStyle = color;
+      s.data.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(xscale(p.x), yscale(p.y), 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+  });
+  
+  // Target line
+  if (opts.target) {
+    const y = yscale(opts.target);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + plotW, y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+
+function drawBarChart(canvas, data, opts = {}) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  
+  if (!data.length) return;
+  
+  const padL = 60, padR = 20, padT = 20, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  
+  const ymin = Math.min(0, ...data.map(d => d.y));
+  const ymax = Math.max(0, ...data.map(d => d.y));
+  
+  const barWidth = plotW / (data.length * 1.5);
+  const barGap = barWidth * 0.5;
+  
+  const yscale = v => padT + plotH - ((v - ymin) / (ymax - ymin || 1)) * plotH;
+  const zeroY = yscale(0);
+  
+  // Grid
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.fillStyle = '#64748b';
+  ctx.font = '11px system-ui';
+  
+  for (let i = 0; i <= 5; i++) {
+    const v = ymin + (i * (ymax - ymin) / 5);
+    const y = yscale(v);
+    
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + plotW, y);
+    ctx.stroke();
+    
+    ctx.fillText(`${v.toFixed(1)}%`, 5, y + 4);
+  }
+  
+  // Bars
+  data.forEach((d, i) => {
+    const x = padL + i * (barWidth + barGap) + barGap;
+    const barHeight = Math.abs(yscale(d.y) - zeroY);
+    const y = d.y >= 0 ? yscale(d.y) : zeroY;
+    
+    ctx.fillStyle = d.y >= 0 ? '#10b981' : '#ef4444';
+    ctx.fillRect(x, y, barWidth, barHeight);
+    
+    // X labels
+    ctx.fillStyle = '#64748b';
+    ctx.save();
+    ctx.translate(x + barWidth / 2, padT + plotH + 10);
+    ctx.rotate(-Math.PI / 6);
+    ctx.fillText(opts.xfmt ? opts.xfmt(d.x) : d.x, 0, 0);
+    ctx.restore();
+  });
+  
+  // Average line
+  if (opts.showAverage) {
+    const avg = data.reduce((sum, d) => sum + d.y, 0) / data.length;
+    const avgY = yscale(avg);
+    
+    ctx.strokeStyle = '#8b5cf6';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(padL, avgY);
+    ctx.lineTo(padL + plotW, avgY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    
+    ctx.fillStyle = '#8b5cf6';
+    ctx.fillText(`평균: ${avg.toFixed(1)}%`, padL + plotW - 60, avgY - 5);
+  }
+}
+
+/* ===== 메인 렌더 ===== */
+function renderTracker() {
+  const t = krNow();
+  document.getElementById("today").textContent = ymd(t);
+  document.getElementById("period").textContent = "2025-09-01 ~ 2025-10-01";
+
+  const curBal = getCurrentBalance();
+  document.getElementById("curBal").textContent = "$" + curBal.toFixed(2);
+  document.getElementById("startBal").textContent = "$" + state.startBalance.toFixed(2);
+
+  const rem = remainingDays(t);
+  const totalDays = state.totalTradingDays;
+  const elapsed = Math.max(0, Math.min(totalDays, totalDays - rem));
+  document.getElementById("remainDays").textContent = `${rem}일 / ${totalDays}일`;
+
+  const totalRetPct = ((curBal - state.startBalance) / state.startBalance) * 100;
+  document.getElementById("totalRet").textContent = `${totalRetPct.toFixed(1)}%`;
+
+  const targetMultTotal = state.targetBalance / state.startBalance;
+  const paceMult = Math.pow(targetMultTotal, (elapsed / (totalDays || 1)));
+  const paceRetPct = (paceMult - 1) * 100;
+  document.getElementById("paceLine").textContent = `목표 페이스: ${paceRetPct.toFixed(1)}%`;
+
+  const diff = totalRetPct - paceRetPct;
+  const badge = document.getElementById('paceBadge');
+  badge.style.display = 'inline-block';
+  if (diff >= 0) {
+    badge.className = 'badge ok';
+    badge.textContent = `Ahead +${diff.toFixed(1)}%p`;
+  } else {
+    badge.className = 'badge bad';
+    badge.textContent = `Behind ${diff.toFixed(1)}%p`;
+  }
+
+  let needTxt = "목표 달성";
+  if (rem > 0 && curBal > 0) {
+    const req = (Math.pow(state.targetBalance / curBal, 1 / rem) - 1) * 100;
+    needTxt = req > 0 ? `${req.toFixed(1)}%` : "목표 달성";
+  }
+  document.getElementById("needDaily").textContent = needTxt;
+  const nd2 = document.getElementById("needDaily2");
+  if (nd2) nd2.textContent = needTxt;
+
+  const gain = curBal - state.startBalance;
+  const targetGain = state.targetBalance - state.startBalance;
+  const achvPct = Math.max(0, Math.min(100, (gain / targetGain) * 100));
+  document.getElementById("achv").textContent = `${achvPct.toFixed(1)}%`;
+  document.getElementById("achvBar").style.width = `${achvPct.toFixed(1)}%`;
+
+  const uniqueDates = Array.from(new Set(state.days.map(d => d.date)));
+  const dates = uniqueDates.length;
+  let avgRet = 0;
+  if (dates > 0) avgRet = totalRetPct / dates;
+
+  if (avgRet && avgRet !== Infinity) {
+    const proj = curBal * Math.pow(1 + avgRet / 100, rem);
+    document.getElementById("paceFinal").textContent = "$" + proj.toFixed(2);
+    const projRet = ((proj - state.startBalance) / state.startBalance) * 100;
+    document.getElementById("paceRet").textContent = `예상 수익률: ${projRet.toFixed(1)}%`;
+  } else {
+    document.getElementById("paceFinal").textContent = "—";
+    document.getElementById("paceRet").textContent = "—";
+  }
+
+  renderScenarios(curBal, avgRet, rem);
+  renderAllCharts();
+  updateRealtimeUI();
+}
+
+/* ===== 차트 렌더링 ===== */
+function renderAllCharts() {
+  // 1. 누적 잔고 차트
+  const balanceCanvas = document.getElementById('chartBalance');
+  if (balanceCanvas) {
+    const unique = Array.from(new Set(state.days.map(d => d.date))).sort();
+    let bal = state.startBalance;
+    const balanceData = unique.map(dt => {
+      const day = state.days.filter(x => x.date === dt).sort((a, b) => a.date.localeCompare(b.date)).pop();
+      bal = day.end;
+      return { x: new Date(dt).getTime(), y: bal };
+    });
+    
+    if (balanceData.length === 0 || balanceData[0].x > START.getTime()) {
+      balanceData.unshift({ x: START.getTime(), y: state.startBalance });
+    }
+    
+    const curBal = getCurrentBalance();
+    const now = krNow();
+    if (!balanceData.find(d => ymd(new Date(d.x)) === ymd(now))) {
+      balanceData.push({ x: now.getTime(), y: curBal });
+    }
+    
+    drawLineChart(balanceCanvas,
+      [{ data: balanceData, color: '#10b981' }],
+      {
+        yfmt: 'money',
+        xfmt: v => new Date(v).toISOString().slice(5, 10),
+        target: state.targetBalance,
+        showPoints: true
+      }
+    );
+  }
+  
+  // 2. 일별 수익률 차트
+  const returnsCanvas = document.getElementById('chartDailyReturns');
+  if (returnsCanvas) {
+    const returnsData = state.days.map(d => ({
+      x: d.date,
+      y: d.ret
+    })).sort((a, b) => a.x.localeCompare(b.x));
+    
+    drawBarChart(returnsCanvas, returnsData, {
+      xfmt: v => v.slice(5),
+      showAverage: true
+    });
+  }
+  
+  // 3. 시나리오 차트
+  const scenarioCanvas = document.getElementById('chartScenario');
+  if (scenarioCanvas) {
+    const now = krNow();
+    const rem = remainingDays(now);
+    const curBal = getCurrentBalance();
+    
+    const uniqueDates = Array.from(new Set(state.days.map(d => d.date)));
+    const dates = uniqueDates.length;
+    const totalRetPct = ((curBal - state.startBalance) / state.startBalance) * 100;
+    const avgRet = dates > 0 ? (totalRetPct / dates) / 100 : 0;
+    
+    const scenarios = [
+      { label: '보수적 5%', r: 0.05, color: '#10b981' },
+      { label: '공격적 15%', r: 0.15, color: '#3b82f6' },
+      { label: '현실적(평균)', r: avgRet, color: '#8b5cf6' }
+    ];
+    
+    const series = scenarios.map(s => {
+      let b = curBal;
+      const data = [{ x: now.getTime(), y: b }];
+      for (let i = 1; i <= rem; i++) {
+        b = b * (1 + s.r);
+        data.push({ x: now.getTime() + i * 86400000, y: b });
+      }
+      return { data, color: s.color };
+    });
+    
+    drawLineChart(scenarioCanvas, series, {
+      yfmt: 'money',
+      xfmt: v => new Date(v).toISOString().slice(5, 10),
+      target: state.targetBalance
+    });
+  }
+  
+  // 4. 진행률 차트
+  const progressCanvas = document.getElementById('chartProgress');
+  if (progressCanvas) {
+    const totalDays = state.totalTradingDays;
+    const now = krNow();
+    const curBal = getCurrentBalance();
+    
+    const unique = Array.from(new Set(state.days.map(d => d.date))).sort();
+    let bal = state.startBalance;
+    const actualProgress = unique.map(dt => {
+      const day = state.days.filter(x => x.date === dt).pop();
+      bal = day.end;
+      const dayNum = tradingDaysBetween(START, new Date(dt));
+      const progress = ((bal - state.startBalance) / (state.targetBalance - state.startBalance)) * 100;
+      return { x: dayNum, y: progress };
+    });
+    
+    const currentDayNum = tradingDaysBetween(START, now);
+    const currentProgress = ((curBal - state.startBalance) / (state.targetBalance - state.startBalance)) * 100;
+    if (!actualProgress.find(d => d.x === currentDayNum)) {
+      actualProgress.push({ x: currentDayNum, y: currentProgress });
+    }
+    
+    const idealProgress = [];
+    for (let i = 0; i <= totalDays; i++) {
+      idealProgress.push({ x: i, y: (i / totalDays) * 100 });
+    }
+    
+    drawLineChart(progressCanvas, [
+      { data: actualProgress, color: '#3b82f6' },
+      { data: idealProgress, color: '#f59e0b' }
+    ], {
+      yfmt: 'percent',
+      xfmt: v => `D${Math.floor(v)}`,
+      showPoints: true
+    });
+  }
+}
+
+/* ===== 시나리오 ===== */
+function renderScenarios(curBal, avgRet, rem) {
+  const box = document.getElementById("scenarios");
+  const cases = [
+    { tag: "보수적 5%/day", r: 0.05 },
+    { tag: "공격적 15%/day", r: 0.15 },
+    { tag: "현실적(과거 평균)", r: (isFinite(avgRet) ? avgRet / 100 : 0) }
+  ];
+  box.innerHTML = cases.map(c => {
+    const final = curBal * Math.pow(1 + c.r, rem);
+    const ret = ((final - state.startBalance) / state.startBalance) * 100;
+    const hit = final >= state.targetBalance;
+    return `<div class="item">
+      <div><span class="tag">${c.tag}</span><br><small>${rem}거래일 복리 시뮬레이션</small></div>
+      <div>${hit ? '<span class="ok">목표 가능</span>' : '<span class="bad">부족</span>'}</div>
+      <div style="text-align:right">
+        <div><b>$${final.toFixed(2)}</b></div>
+        <small>예상 수익률 ${ret.toFixed(1)}%</small>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/* ===== 일지/랭킹 ===== */
+function setDayDefaults() {
+  const t = krNow();
+  document.getElementById('dayDate').value = ymd(t);
+}
+
+function setRankDateDefaults() {
+  const t = krNow();
+  const el = document.getElementById('rankDate');
+  if (el) el.value = ymd(t);
+}
+
+function addDay() {
+  const date = document.getElementById('dayDate').value;
+  const start = parseFloat(document.getElementById('dayStart').value);
+  const end = parseFloat(document.getElementById('dayEnd').value);
+  if (!date || isNaN(start) || isNaN(end)) return;
+  
+  state.days = state.days.filter(x => x.date !== date);
+  const profit = end - start;
+  const ret = (profit / start) * 100;
+  state.days.push({ date, start, end, profit, ret });
+  save();
+  renderDays();
+  renderTracker();
+  document.getElementById('dayStart').value = end.toFixed(2);
+  document.getElementById('dayEnd').value = '';
+}
+
+function delDay(date) {
+  state.days = state.days.filter(x => x.date !== date);
+  save();
+  renderDays();
+  renderTracker();
+}
+
+function renderDays() {
+  const box = document.getElementById('dayList');
+  if (state.days.length === 0) {
+    box.innerHTML = '<small>아직 기록이 없습니다.</small>';
+    return;
+  }
+  const s = state.days.slice().sort((a, b) => b.date.localeCompare(a.date));
+  box.innerHTML = s.map(d => {
+    const pos = d.profit >= 0;
+    return `<div class="item">
+      <div><div><b>${d.date}</b> &nbsp; <small>시작→종료</small></div>
+      <small>$${d.start.toFixed(2)} → $${d.end.toFixed(2)}</small></div>
+      <div class="${pos ? 'ok' : 'bad'}" style="text-align:right">
+        <div>${pos ? '+' : ''}$${d.profit.toFixed(2)}</div>
+        <small>${d.ret >= 0 ? '+' : ''}${d.ret.toFixed(1)}%</small>
+      </div>
+      <div><button class="btn ghost" onclick="delDay('${d.date}')">삭제</button></div>
+    </div>`;
+  }).join('');
+}
+
+function addRank() {
+  const date = document.getElementById('rankDate').value;
+  const roi = parseFloat(document.getElementById('myRoi').value);
+  const pnl = parseFloat(document.getElementById('myPnl').value);
+  const rRank = parseInt(document.getElementById('rankRoi').value, 10);
+  const pRank = parseInt(document.getElementById('rankPnl').value, 10);
+  if (isNaN(roi) || isNaN(pnl) || isNaN(rRank) || isNaN(pRank)) return;
+  
+  state.ranks = state.ranks.filter(x => x.date !== date);
+  state.ranks.push({ date, roi, pnl, rRank, pRank });
+  save();
+  renderRanks();
+  ['myRoi', 'myPnl', 'rankRoi', 'rankPnl'].forEach(id => document.getElementById(id).value = '');
+}
+
+function delRank(date) {
+  state.ranks = state.ranks.filter(x => x.date !== date);
+  save();
+  renderRanks();
+}
+
+function renderRanks() {
+  const box = document.getElementById('rankList');
+  if (state.ranks.length === 0) {
+    box.innerHTML = '<small>랭킹 기록이 없습니다.</small>';
+    return;
+  }
+  const s = state.ranks.slice().sort((a, b) => b.date.localeCompare(a.date));
+  box.innerHTML = s.map((r, i) => {
+    const prev = s[i + 1];
+    const dRoi = prev ? (prev.rRank - r.rRank) : 0;
+    const dPnl = prev ? (prev.pRank - r.pRank) : 0;
+    const roiTrend =
+      dRoi > 0 ? `<span class="badge ok">▲ +${dRoi}</span>` :
+      dRoi < 0 ? `<span class="badge bad">▼ ${Math.abs(dRoi)}</span>` :
+                 `<span class="badge">—</span>`;
+    const pnlTrend =
+      dPnl > 0 ? `<span class="badge ok">▲ +${dPnl}</span>` :
+      dPnl < 0 ? `<span class="badge bad">▼ ${Math.abs(dPnl)}</span>` :
+                 `<span class="badge">—</span>`;
+    return `<div class="item">
+      <div><div><b>${r.date}</b></div>
+      <small>수익률 ${Number(r.roi).toFixed(2)}% / 수익금 $${Number(r.pnl).toFixed(2)}</small></div>
+      <div style="text-align:right">
+        <div>수익률 순위: <b>#${r.rRank}</b> ${roiTrend}</div>
+        <div>수익금 순위: <b>#${r.pRank}</b> ${pnlTrend}</div>
+      </div>
+      <div><button class="btn ghost" onclick="delRank('${r.date}')">삭제</button></div>
+    </div>`;
+  }).join('');
+}
+
+/* ===== 실시간 잔고 ===== */
+function applyLive() {
+  const v = parseFloat(document.getElementById('liveBalInput').value);
+  if (isNaN(v)) return;
+  state.liveBalance = v;
+  save();
+  renderTracker();
+}
+
+/* ===== CSV 내보내기 ===== */
+function exportScenarioCSV() {
+  const now = krNow();
+  const rem = remainingDays(now);
+  let cur = getCurrentBalance();
+  const tradeDays = Array.from(new Set(state.days.map(d => d.date))).length;
+  const totalRet = ((cur - state.startBalance) / state.startBalance) * 100;
+  const avg = (tradeDays > 0 ? (totalRet / tradeDays) / 100 : 0);
+  
+  const cases = [
+    { name: 'Conservative_5pct', r: 0.05 },
+    { name: 'Aggressive_15pct', r: 0.15 },
+    { name: 'Realistic_Avg', r: avg }
+  ];
+  
+  const cols = ['DayIndex', 'Date'].concat(cases.map(c => `${c.name}_Balance`));
+  const rows = [cols.join(',')];
+  const dayMs = 86400000;
+  let balances = cases.map(() => cur);
+  
+  for (let i = 0; i <= rem; i++) {
+    const d = new Date(now.getTime() + i * dayMs);
+    const line = [i, ymd(d)];
+    balances = balances.map((b, idx) => i === 0 ? b : b * (1 + cases[idx].r));
+    rows.push(line.concat(balances.map(x => x.toFixed(2))).join(','));
+  }
+  
+  const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `scenarios_${ymd(now)}.csv`;
+  a.click();
+}
+
+/* ===== 초기화 ===== */
+window.onload = function() {
+  load();
+  setDayDefaults();
+  setRankDateDefaults();
+  renderTracker();
+  renderDays();
+  renderRanks();
+
+  document.getElementById("addDay").onclick = addDay;
+  document.getElementById("saveRanks").onclick = addRank;
+  document.getElementById("applyLive").onclick = applyLive;
+  document.getElementById("exportScenarioCsvBtn").onclick = exportScenarioCSV;
+
+  document.getElementById("resetAll").onclick = () => {
+    if (confirm('모든 기록을 삭제할까요?')) {
+      localStorage.removeItem('septContest');
+      state.startBalance = START_BALANCE;
+      state.targetBalance = 31114.08;
+      state.totalTradingDays = 22;
+      state.days = [];
+      state.ranks = [];
+      state.liveBalance = null;
+      save();
+      renderTracker();
+      renderDays();
+      renderRanks();
+    }
+  };
+
+  setInterval(() => {
+    renderTracker();
+  }, 60000);
+};
+</script>
+</body>
+</html>
